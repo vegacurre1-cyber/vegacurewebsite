@@ -19,7 +19,6 @@ export default defineConfig({
         treatmentPediatrics: resolve(__dirname, 'treatments/pediatrics.html'),
         treatmentGyn:        resolve(__dirname, 'treatments/gynaecology.html'),
         treatmentPhysio:     resolve(__dirname, 'treatments/physiotherapy.html'),
-        treatmentNeuro:      resolve(__dirname, 'treatments/neurology.html'),
         treatmentEnt:        resolve(__dirname, 'treatments/ent.html'),
         treatmentSurgery:    resolve(__dirname, 'treatments/surgery.html'),
         treatmentDiabetes:   resolve(__dirname, 'treatments/diabetes.html'),
