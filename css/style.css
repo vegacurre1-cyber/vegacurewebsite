@@ -5181,9 +5181,20 @@ html {
     display: flex !important;
     flex-direction: row !important;
     align-items: center !important;
-    width: auto !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
     overflow: hidden !important;
-    text-overflow: ellipsis !important;
+  }
+
+  .top-bar-address-link {
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .top-bar-address-link span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .top-bar-item {
@@ -5197,14 +5208,16 @@ html {
     flex-direction: row !important;
     align-items: center !important;
     gap: 0.5rem !important;
+    flex-shrink: 0 !important;
     width: auto !important;
     border-top: none !important;
     padding-top: 0 !important;
   }
 
   .emergency-pill {
-    padding: 0.2rem 0.55rem !important;
+    padding: 0.22rem 0.6rem !important;
     font-size: 0.65rem !important;
+    white-space: nowrap !important;
   }
 
   /* Fixed Header Collision Fix */
@@ -5226,11 +5239,15 @@ html {
   }
 
   /* Hero Slider — mobile handled by responsive rules in section 10.1 */
-  .hero-slide-content {
-    opacity: 1 !important;
-    visibility: visible !important;
+  .hero-slider .swiper-slide:not(.swiper-slide-active) {
+    opacity: 0 !important;
+    pointer-events: none !important;
   }
-  .slide-title, .slide-desc, .slide-actions, .slide-tag {
+  .hero-slider .swiper-slide-active .hero-slide-content,
+  .hero-slider .swiper-slide-active .slide-title,
+  .hero-slider .swiper-slide-active .slide-desc,
+  .hero-slider .swiper-slide-active .slide-actions,
+  .hero-slider .swiper-slide-active .slide-tag {
     opacity: 1 !important;
     transform: none !important;
     visibility: visible !important;
@@ -5336,6 +5353,10 @@ html {
 
   .hero-dept-watermark {
     display: none;
+  }
+
+  .as-seen-brand {
+    font-size: 1.15rem !important;
   }
 }
 
