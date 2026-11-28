@@ -1226,6 +1226,9 @@ button { cursor: pointer; font-family: inherit; }
     clip-path: none;
     flex-shrink: 0;
   }
+  .hero-right-panel img {
+    object-position: center 20%;
+  }
   .hero-dept-watermark { font-size: 28vw; }
   .hero-panel-accent { display: none; }
   .hero-stat-strip { padding: 0.9rem 1.5rem; gap: 0; }
@@ -1240,8 +1243,8 @@ button { cursor: pointer; font-family: inherit; }
   .slide-desc { font-size: 0.95rem; max-width: 100%; }
 }
 @media (max-width: 480px) {
-  .hero-right-panel { height: 200px; }
-  .hero-left-panel { padding: 2.5rem 1.2rem 6rem; }
+  .hero-right-panel { height: 230px; }
+  .hero-left-panel { padding: 2.5rem 1.2rem 7.5rem; }
   .hero-stat-strip { padding: 0.8rem 1.2rem; }
   .hero-stat-item { padding: 0 0.75rem; }
 }
