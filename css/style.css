@@ -551,34 +551,47 @@ button { cursor: pointer; font-family: inherit; }
    ────────────────────────────────────────────────────────────── */
 /* ░░░ NAVIGATION (Liquid Glass & Floating) ░░░ */
 .navbar.liquid-glass {
-  position: fixed !important;
-  top: 2.8rem !important; /* Compact top bar clearance */
-  left: 50%;
-  transform: translateX(-50%);
-  width: 92%;
-  max-width: 1240px;
-  margin: 0 auto;
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.75) !important;
+  position: sticky !important;
+  top: 0 !important;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  border-radius: 0;
+  background: rgba(255, 255, 255, 0.92) !important;
   -webkit-backdrop-filter: blur(25px) saturate(180%) !important;
   backdrop-filter: blur(25px) saturate(180%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.4) !important;
-  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.15) !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+  border-top: none !important;
+  border-left: none !important;
+  border-right: none !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06) !important;
   z-index: 2000;
-  overflow: visible !important; /* Fix for dropdown menu clipping */
-  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  overflow: visible !important;
+  transition: all 0.3s ease;
 }
 
-/* On Scroll Shift (Optional but clean) */
-.navbar.liquid-glass.scrolled {
-  top: 0.5rem !important;
-  width: 98%;
-  border-radius: 12px;
+/* Floating pill look on large screens when at the top */
+@media (min-width: 1025px) {
+  .navbar.liquid-glass {
+    position: fixed !important;
+    top: 2.6rem !important;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 92%;
+    max-width: 1240px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.15) !important;
+    background: rgba(255, 255, 255, 0.85) !important;
+  }
+  .navbar.liquid-glass.scrolled {
+    top: 0.5rem !important;
+    width: 98%;
+    border-radius: 14px;
+  }
 }
 
 .navbar {
-  position: sticky;
-  top: 0;
   width: 100%;
   background: rgba(255,255,255,0.97);
   -webkit-backdrop-filter: blur(16px);
@@ -5213,6 +5226,15 @@ html {
   }
 
   /* Hero Slider — mobile handled by responsive rules in section 10.1 */
+  .hero-slide-content {
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  .slide-title, .slide-desc, .slide-actions, .slide-tag {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+  }
 
   /* FAB Staggering (Prevents overlapping icons) */
   .whatsapp-float {
@@ -5282,6 +5304,38 @@ html {
   .slide-tag {
     font-size: 0.7rem !important;
     padding: 0.35rem 0.85rem !important;
+  }
+
+  .service-icons-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.75rem !important;
+  }
+
+  .service-icon-card {
+    padding: 1.1rem 0.75rem !important;
+  }
+
+  .service-icon {
+    width: 44px !important;
+    height: 44px !important;
+    font-size: 1.25rem !important;
+    margin-bottom: 0.6rem !important;
+  }
+
+  .service-label {
+    font-size: 0.82rem !important;
+  }
+
+  .service-desc {
+    display: none;
+  }
+
+  .hero-slide-num {
+    display: none;
+  }
+
+  .hero-dept-watermark {
+    display: none;
   }
 }
 
