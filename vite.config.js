@@ -17,6 +17,7 @@ export default defineConfig({
         treatmentOrtho:      resolve(__dirname, 'treatments/ortho.html'),
         treatmentDental:     resolve(__dirname, 'treatments/dental.html'),
         treatmentPediatrics: resolve(__dirname, 'treatments/pediatrics.html'),
+        treatmentPediatricCardio: resolve(__dirname, 'treatments/pediatric-cardiology.html'),
         treatmentGyn:        resolve(__dirname, 'treatments/gynaecology.html'),
         treatmentPhysio:     resolve(__dirname, 'treatments/physiotherapy.html'),
         treatmentEnt:        resolve(__dirname, 'treatments/ent.html'),

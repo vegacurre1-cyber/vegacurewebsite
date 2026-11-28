@@ -26,22 +26,23 @@
 <body>
 
   <!-- ░░░ TOP BAR ░░░ -->
-  <div class="top-bar">
+    <div class="top-bar">
     <div class="container">
       <div class="top-bar-left">
-        <span class="top-bar-item"><i class="fas fa-map-marker-alt"></i> 2nd Floor, Shop No. 24 & 25, 3rd A Cross, Bhuvaneshwari Nagar,<br>Dasarahalli Main Road, Hebbal Kempapura, Bengaluru - 560024</span>
-        <span class="top-bar-item">
-          <i class="fas fa-clock"></i> 
-          <div class="timing-stack">
-            <span>Mon – Sat: 10 AM – 8:30 PM</span>
-            <span class="live-indicator"><span class="dot"></span> Open Now</span>
-            <span>Sun: 10 AM – 12 PM (Prior Appt)</span>
-          </div>
-        </span>
+        <a href="https://maps.google.com/?q=Vega+Curre+Multispeciality+Clinic+Hebbal+Kempapura+Bengaluru" target="_blank" rel="noopener noreferrer" class="top-bar-item top-bar-address-link" title="Open clinic location in Google Maps">
+          <i class="fas fa-map-marker-alt"></i>
+          <span>Hebbal Kempapura, Bengaluru - 560024</span>
+        </a>
       </div>
       <div class="top-bar-right">
-        <span class="top-bar-item"><i class="fas fa-phone-alt"></i> +91 63641 23431</span>
-        <span class="emergency-pill"><i class="fas fa-calendar-check"></i> Book Online 24/7</span>
+        <a href="tel:+916364123431" class="top-bar-item top-bar-phone">
+          <i class="fas fa-phone-alt"></i>
+          <span>+91 63641 23431</span>
+        </a>
+        <a href="/booking.html" class="emergency-pill">
+          <i class="fas fa-calendar-check"></i>
+          <span>Book Online</span>
+        </a>
       </div>
     </div>
   </div>
@@ -79,11 +80,17 @@
               </ul>
             </li>
 
-            <li class="dropdown-submenu">
-              <a href="/treatments/pediatrics.html" class="dropdown-item"><i class="fas fa-baby"></i> Pediatrics &amp; Pediatric Cardiology <i class="fas fa-chevron-right"></i></a>
+                        <li class="dropdown-submenu">
+              <a href="/treatments/pediatrics.html" class="dropdown-item"><i class="fas fa-baby"></i> Pediatrics <i class="fas fa-chevron-right"></i></a>
               <ul class="submenu">
                 <li><a href="/doctor-profile.html?doc=spkumar" class="submenu-item">Dr. S P Kumar</a></li>
                 <li><a href="/doctor-profile.html?doc=varshahegde" class="submenu-item">Dr. Varsha Hegde</a></li>
+              </ul>
+            </li>
+
+            <li class="dropdown-submenu">
+              <a href="/treatments/pediatric-cardiology.html" class="dropdown-item"><i class="fas fa-heart-pulse"></i> Pediatric Cardiology <i class="fas fa-chevron-right"></i></a>
+              <ul class="submenu">
                 <li><a href="/doctor-profile.html?doc=drbharath" class="submenu-item">Dr. Bharath A.P</a></li>
               </ul>
             </li>
@@ -217,21 +224,44 @@
           <div class="hub-card-top peds">
             <div class="hub-icon i-gold"><i class="fas fa-baby"></i></div>
             <div class="hub-card-head">
-              <h3>Pediatrics &amp; Pediatric Cardiology</h3>
-              <div class="hub-card-doctor"><i class="fas fa-user-md"></i> Dr. S P Kumar · Dr. Varsha Hegde · Dr. Bharath A.P</div>
+              <h3>Pediatrics &amp; Child Health</h3>
+              <div class="hub-card-doctor"><i class="fas fa-user-md"></i> Dr. S P Kumar &middot; Dr. Varsha Hegde</div>
             </div>
           </div>
           <div class="hub-card-body">
             <ul class="hub-proc-list">
-              <li>Pediatric &amp; Fetal Echocardiography</li>
-              <li>Congenital Heart Defect (CHD) Care</li>
               <li>Immunizations &amp; Vaccination Schedules</li>
-              <li>Newborn, Infant &amp; Child Growth Care</li>
-              <li>Infections &amp; Adolescent Health</li>
+              <li>Newborn &amp; Infant Health Screening</li>
+              <li>Growth &amp; Developmental Monitoring</li>
+              <li>Fever, Infections &amp; Seasonal Illness</li>
+              <li>Childhood Nutrition &amp; Adolescent Health</li>
             </ul>
           </div>
           <div class="hub-card-foot">
             <a href="/treatments/pediatrics.html" class="hub-cta">View Department <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- 3b. Pediatric Cardiology -->
+        <div class="hub-card" id="pediatric-cardiology">
+          <div class="hub-card-top peds" style="background: linear-gradient(135deg, rgba(225, 29, 72, 0.08) 0%, rgba(244, 63, 94, 0.04) 100%);">
+            <div class="hub-icon" style="background: rgba(225, 29, 72, 0.12); color: #e11d48;"><i class="fas fa-heart-pulse"></i></div>
+            <div class="hub-card-head">
+              <h3>Pediatric Cardiology</h3>
+              <div class="hub-card-doctor"><i class="fas fa-user-md"></i> Dr. Bharath A.P &mdash; Paediatric Cardiologist</div>
+            </div>
+          </div>
+          <div class="hub-card-body">
+            <ul class="hub-proc-list">
+              <li>Pediatric Color Doppler Echocardiography</li>
+              <li>Fetal Echocardiogram Screening</li>
+              <li>Congenital Heart Defect (CHD) Evaluation</li>
+              <li>Innocent vs. Pathological Murmurs</li>
+              <li>Pediatric Arrhythmias &amp; Palpitations</li>
+            </ul>
+          </div>
+          <div class="hub-card-foot">
+            <a href="/treatments/pediatric-cardiology.html" class="hub-cta">View Department <i class="fas fa-arrow-right"></i></a>
           </div>
         </div>
 
@@ -451,7 +481,8 @@
           <div class="footer-links">
             <a href="/treatments/ortho.html"><i class="fas fa-chevron-right"></i> Orthopedics</a>
             <a href="/treatments/dental.html"><i class="fas fa-chevron-right"></i> Dental Care</a>
-            <a href="/treatments/pediatrics.html"><i class="fas fa-chevron-right"></i> Pediatrics &amp; Pediatric Cardiology</a>
+            <a href="/treatments/pediatrics.html"><i class="fas fa-chevron-right"></i> Pediatrics</a>
+            <a href="/treatments/pediatric-cardiology.html"><i class="fas fa-chevron-right"></i> Pediatric Cardiology</a>
             <a href="/treatments/gynaecology.html"><i class="fas fa-chevron-right"></i> Gynaecology</a>
             <a href="/treatments/physiotherapy.html"><i class="fas fa-chevron-right"></i> Physiotherapy</a>
             <a href="/treatments/surgery.html"><i class="fas fa-chevron-right"></i> General Surgery</a>
