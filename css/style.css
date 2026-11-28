@@ -1218,7 +1218,7 @@ button { cursor: pointer; font-family: inherit; }
   .hero-slide { flex-direction: column-reverse; }
   .hero-left-panel {
     width: 100%;
-    padding: 3rem 1.5rem 6.5rem;
+    padding: 3rem 1.5rem 7.5rem;
   }
   .hero-right-panel {
     width: 100%;
@@ -1234,7 +1234,7 @@ button { cursor: pointer; font-family: inherit; }
   .hero-slide-num { left: 1.5rem; top: 1.5rem; }
   .hero-slider .swiper-button-prev,
   .hero-slider .swiper-button-next { display: none; }
-  .hero-slider .swiper-pagination { left: 1.5rem; bottom: 2.2rem; }
+  .hero-slider .swiper-pagination { left: 1.5rem; bottom: 4.6rem; }
   .hero-float-card { display: none; }
   .slide-title { font-size: clamp(2.1rem, 7.5vw, 3rem); }
   .slide-desc { font-size: 0.95rem; max-width: 100%; }
