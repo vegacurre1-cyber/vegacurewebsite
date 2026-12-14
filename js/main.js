@@ -390,9 +390,16 @@ function initBookingPopup() {
     </div>
   `;
 
-  // Only show if not dismissed and NOT on booking page
-  if (localStorage.getItem('vc-popup-dismissed')) return;
+  // Only show if not dismissed and NOT on booking page.
+  // Phones/tablets get a non-blocking banner after 20s, once per session.
+  // Desktop keeps the full-screen offer after 5s until it is dismissed.
+  const isCompact = window.matchMedia('(max-width: 768px)').matches;
   if (window.location.pathname.includes('booking.html')) return;
+  if (isCompact) {
+    if (sessionStorage.getItem('vc-popup-session')) return;
+  } else if (localStorage.getItem('vc-popup-dismissed')) {
+    return;
+  }
 
   document.body.insertAdjacentHTML('beforeend', popupHTML);
   const overlay = document.getElementById('vc-popup-overlay');
@@ -400,14 +407,16 @@ function initBookingPopup() {
   const close = document.getElementById('vc-popup-close');
 
   setTimeout(() => {
+    if (isCompact) sessionStorage.setItem('vc-popup-session', '1');
     if (overlay) overlay.classList.add('visible');
     if (popup) popup.classList.add('visible');
-  }, 5000);
+  }, isCompact ? 20000 : 5000);
 
   const dismissPopup = () => {
     overlay.classList.remove('visible');
     popup.classList.remove('visible');
-    localStorage.setItem('vc-popup-dismissed', 'true');
+    if (isCompact) sessionStorage.setItem('vc-popup-session', '1');
+    else localStorage.setItem('vc-popup-dismissed', 'true');
     setTimeout(() => overlay.remove(), 800);
   };
 
@@ -424,12 +433,20 @@ function initBookingPopup() {
 // ──────────────────────────────────────────────────────────────
 function initHeroSlider() {
   const sliderEl = document.querySelector('.hero-slider');
-  if (sliderEl && typeof Swiper !== 'undefined') {
-    new Swiper('.hero-slider', {
+  if (!sliderEl || typeof Swiper === 'undefined') return;
+
+  const stackedQuery = window.matchMedia('(max-width: 900px)');
+  let heroSwiper = null;
+
+  const mount = () => {
+    if (heroSwiper) heroSwiper.destroy(true, true);
+    const stacked = stackedQuery.matches;
+    heroSwiper = new Swiper('.hero-slider', {
       loop: true,
       effect: 'fade',
       fadeEffect: { crossFade: true },
       speed: 1000,
+      autoHeight: stacked,
       autoplay: {
         delay: 5000,
         disableOnInteraction: false,
@@ -443,7 +460,17 @@ function initHeroSlider() {
         prevEl: '.swiper-button-prev',
       },
     });
-  }
+    if (stacked) {
+      sliderEl.querySelectorAll('img').forEach((img) => {
+        if (!img.complete) {
+          img.addEventListener('load', () => heroSwiper.updateAutoHeight(), { once: true });
+        }
+      });
+    }
+  };
+
+  mount();
+  stackedQuery.addEventListener('change', mount);
 }
 
 // ──────────────────────────────────────────────────────────────
